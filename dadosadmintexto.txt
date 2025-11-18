@@ -1,0 +1,14 @@
+Username: admin 
+
+New password: Admin!12345
+
+First name: Admin
+
+Last name: User
+
+Email address: afonso.sa18122003@gmail.com
+
+Country: Portugal 
+
+Timezone: Europe/Lisbon
+

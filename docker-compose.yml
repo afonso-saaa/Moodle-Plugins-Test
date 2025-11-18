@@ -1,0 +1,44 @@
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: changeme
+      MARIADB_DATABASE: moodle
+      MARIADB_USER: moodle
+      MARIADB_PASSWORD: moodle
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - db_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+
+  jobe:
+    image: trampgeek/jobeinabox
+    ports:
+      - "4000:80"
+
+  moodle:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - db
+      - jobe
+    ports:
+      - "8080:80"
+    environment:
+      - MOODLE_DATABASE_TYPE=mariadb
+      - MOODLE_DATABASE_HOST=db
+      - MOODLE_DATABASE_PORT=3306
+      - MOODLE_DATABASE_NAME=moodle
+      - MOODLE_DATABASE_USER=moodle
+      - MOODLE_DATABASE_PASSWORD=moodle
+    volumes:
+      - moodledata:/var/www/moodledata
+      - ./php.ini:/usr/local/etc/php/conf.d/zz-moodle.ini
+
+volumes:
+  db_data:
+  moodledata:
